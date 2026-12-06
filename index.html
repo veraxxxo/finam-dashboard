@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стратегии Финам Автоследования — дашборд отбора</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #131a26;
+    --panel-2: #182233;
+    --line: #24304a;
+    --text: #e9eef7;
+    --muted: #93a1bb;
+    --accent: #4f8dff;
+    --good: #35d39a;
+    --warn: #ffb454;
+    --bad: #ff5d6c;
+    --chip: #1d2a40;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: radial-gradient(1200px 600px at 15% -10%, #16233b 0%, var(--bg) 55%);
+    color: var(--text); font: 15px/1.45 "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 20px 60px; }
+  header { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.3px; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px;
+    background: var(--panel-2); border: 1px solid var(--line); color: var(--text); cursor: pointer; font-size: 14px;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .banner {
+    background: linear-gradient(180deg, rgba(255, 180, 84, 0.12), rgba(255, 180, 84, 0.04));
+    border: 1px solid rgba(255, 180, 84, 0.35); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 20px;
+    font-size: 14px; color: #ffd9a6;
+  }
+  .banner b { color: #ffb454; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+  .card .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; }
+  .card .v { font-size: 24px; font-weight: 650; margin-top: 4px; }
+  .card .h { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .layout { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+  .filters { padding: 16px; position: sticky; top: 16px; }
+  .filters h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin: 0 0 12px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .field label b { color: var(--text); font-weight: 600; }
+  input[type=text], select {
+    width: 100%; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--panel-2); color: var(--text); font-size: 14px; outline: none;
+  }
+  input[type=text]:focus, select:focus { border-color: var(--accent); }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .checks label { display: flex; gap: 9px; align-items: flex-start; color: var(--text); font-size: 13.5px; margin: 8px 0; cursor: pointer; }
+  .checks input { margin-top: 2px; accent-color: var(--accent); width: 16px; height: 16px; }
+  .checks small { display: block; color: var(--muted); font-size: 12px; }
+  .reset { width: 100%; justify-content: center; margin-top: 6px; }
+  .main { display: flex; flex-direction: column; gap: 14px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 14px; justify-content: space-between; }
+  .toolbar .left, .toolbar .right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .count { color: var(--muted); font-size: 13.5px; }
+  .count b { color: var(--text); }
+  .tablewrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; min-width: 1050px; }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--line); font-size: 13.5px; white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; cursor: pointer; user-select: none; background: var(--panel-2); position: sticky; top: 0; }
+  th.sorted { color: var(--accent); }
+  th .arrow { font-size: 10px; margin-left: 4px; }
+  tbody tr:hover { background: rgba(79, 141, 255, 0.07); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .name { font-weight: 600; color: var(--text); white-space: normal; }
+  .name .meta { display: block; color: var(--muted); font-weight: 400; font-size: 12px; margin-top: 2px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; border: 1px solid var(--line); color: var(--muted); background: var(--chip); }
+  .badge.risk-1 { color: #9be7c4; border-color: #2b6b52; }
+  .badge.risk-2 { color: #ffe0a3; border-color: #7a5f28; }
+  .badge.risk-3 { color: #ffb3ba; border-color: #7c3540; }
+  .badge.fut { color: #c9b3ff; border-color: #4a3a78; background: #241d3a; }
+  .pos { color: var(--good); }
+  .neg { color: var(--bad); }
+  .muted { color: var(--muted); }
+  .score { display: inline-flex; gap: 3px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #2a3550; }
+  .dot.on { background: var(--good); }
+  .dot.warn { background: var(--warn); }
+  .dot.off { background: #34405c; }
+  .empty { padding: 36px; text-align: center; color: var(--muted); }
+  .tabs { display: inline-flex; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .tabs button { background: transparent; border: 0; color: var(--muted); padding: 8px 13px; cursor: pointer; font-size: 13px; }
+  .tabs button.active { background: var(--accent); color: #fff; }
+  .bar { height: 6px; background: #23314a; border-radius: 4px; overflow: hidden; min-width: 60px; }
+  .bar > i { display: block; height: 100%; background: linear-gradient(90deg, #4f8dff, #35d39a); }
+  footer { margin-top: 28px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+  footer b { color: #c6d2e8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Стратегии Финам Автоследования — отбор под фильтры</h1>
+      <div class="sub" id="subtitle">Загрузка данных…</div>
+    </div>
+    <div style="display:flex; gap:10px">
+      <button class="btn" id="btn-md">Скачать Markdown</button>
+      <a class="btn" href="https://www.comon.ru/strategies/" target="_blank" rel="noopener">Каталог comon.ru ↗</a>
+    </div>
+  </header>
+
+  <div class="banner" id="banner"></div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="layout">
+    <aside class="panel filters">
+      <h2>Фильтры</h2>
+      <div class="field">
+        <label>Поиск по названию</label>
+        <input type="text" id="q" placeholder="например, облигации…">
+      </div>
+      <div class="field">
+        <label>Минимальный взнос ≤ <b id="minLbl">600 000 ₽</b></label>
+        <input type="range" id="minSum" min="1000" max="1500000" step="1000" value="600000">
+      </div>
+      <div class="field">
+        <label>Доходность за год ≥ <b id="cagrLbl">0 %</b></label>
+        <input type="range" id="cagr" min="-5" max="60" step="1" value="0">
+      </div>
+      <div class="field">
+        <label>Рейтинг «ИТА» ≤ <b id="itaLbl">любой</b></label>
+        <input type="range" id="ita" min="0" max="100" step="1" value="100">
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="noFut" checked><span>Без фьючерсов<small>плечо — быстрый способ пробить просадку 10%</small></span></label>
+        <label><input type="checkbox" id="onlyRisk1"><span>Только консервативные (риск 1)<small>просадка исторически мягче</small></span></label>
+        <label><input type="checkbox" id="onlyOld"><span>Возраст ≥ 1 года<small>меньше случайных результатов</small></span></label>
+      </div>
+      <button class="btn reset" id="reset">Сбросить фильтры</button>
+    </aside>
+
+    <section class="main">
+      <div class="panel toolbar">
+        <div class="left">
+          <span class="count" id="count"></span>
+          <div class="tabs" id="sortTabs">
+            <button data-sort="cagr" class="active">по доходности</button>
+            <button data-sort="ita">по стабильности</button>
+            <button data-sort="age">по возрасту</button>
+            <button data-sort="min">по взносу</button>
+          </div>
+        </div>
+        <div class="right">
+          <span class="badge" id="stamp"></span>
+        </div>
+      </div>
+
+      <div class="tablewrap">
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th data-sort="name">Стратегия</th>
+              <th data-sort="ita">ИТА <span class="arrow"></span></th>
+              <th data-sort="cagr" class="num sorted">Доходность/год <span class="arrow">▼</span></th>
+              <th data-sort="total" class="num">За весь период</th>
+              <th data-sort="octnov" class="num">Окт + ноя 2026</th>
+              <th data-sort="mdd" class="num">Макс. просадка</th>
+              <th data-sort="min" class="num">Мин. взнос</th>
+              <th data-sort="risk">Риск</th>
+              <th data-sort="subs" class="num">Подписчики</th>
+              <th data-sort="age" class="num">Возраст</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+const SNAPSHOT = "2026-11-14";
+const state = { q: "", minSum: 600000, cagr: 0, ita: 100, noFut: true, onlyRisk1: false, onlyOld: false, sort: "cagr", dir: -1 };
+// «Фонды денежного рынка» — индекс всех фондов денежного рынка, а не отдельная стратегия:
+// в карточке «лучшая» его пропускаем, в таблице он остаётся с пометкой.
+const isIndexProduct = s => /фонды денежного рынка/i.test(s.name);
+
+const fmtRub = n => n.toLocaleString("ru-RU") + " ₽";
+const fmtPct = (n, d = 1) => (n > 0 ? "+" : "") + n.toFixed(d).replace(".", ",") + " %";
+const fmt = n => n.toFixed(1).replace(".", ",");
+
+function ageYears(d) {
+  const created = new Date(d);
+  return (new Date("2026-11-14") - created) / (365.25 * 24 * 3600 * 1000);
+}
+const RISK = { 1: "консервативный", 2: "умеренный", 3: "агрессивный" };
+
+let DATA = null;
+
+function itaClass(v) {
+  if (v === 0) return "off";
+  if (v > -2) return "on";
+  if (v > -6) return "warn";
+  return "off";
+}
+
+function passFilter(s) {
+  if (state.q && !s.name.toLowerCase().includes(state.q.toLowerCase())) return false;
+  if (s.min > state.minSum) return false;
+  if (s.cagr < state.cagr) return false;
+  if (s.ita === 0) return false;                       // нулевые метрики — нет истории
+  if (state.ita < 100 && s.ita > -state.ita) return false;
+  if (state.noFut && s.futures) return false;
+  if (state.onlyRisk1 && s.risk !== 1) return false;
+  if (state.onlyOld && ageYears(s.created) < 1) return false;
+  return true;
+}
+
+function sortValue(s) {
+  switch (state.sort) {
+    case "name": return s.name.toLowerCase();
+    case "age": return ageYears(s.created);
+    case "octnov": case "mdd": return null;             // в снимке нет — оставляем на месте
+    default: return s[state.sort];
+  }
+}
+
+function render() {
+  const items = DATA.strategies.filter(passFilter);
+  items.sort((a, b) => {
+    const va = sortValue(a), vb = sortValue(b);
+    if (va === null || vb === null) return 0;
+    if (typeof va === "string") return va.localeCompare(vb, "ru") * -state.dir;
+    return (va - vb) * state.dir;
+  });
+
+  document.getElementById("count").innerHTML = `<b>${items.length}</b> из ${DATA.count} стратегий в снимке`;
+
+  const tb = document.getElementById("tbody");
+  if (!items.length) {
+    tb.innerHTML = `<tr><td colspan="10" class="empty">Под такие фильтры ничего не найдено. Ослабьте «минимальный взнос» или рейтинг ИТА.</td></tr>`;
+    return;
+  }
+  tb.innerHTML = items.map(s => {
+    const riskBadge = `<span class="badge risk-${s.risk}">${RISK[s.risk]}</span>`;
+    const futBadge = s.futures ? ` <span class="badge fut">фьючерсы</span>` : "";
+    const dots = [1, 2, 3].map(i => `<span class="dot ${i <= (4 + Math.round(s.ita / 3)) ? "on" : "off"}"></span>`).join("");
+    return `<tr>
+      <td><span class="name"><a href="${s.url}" target="_blank" rel="noopener">${escapeHtml(s.name)}</a>
+        <span class="meta">с ${s.created} · тариф: ${escapeHtml(s.tariffs)}</span></span></td>
+      <td><span class="muted">${s.ita.toFixed(2).replace(".", ",")}</span></td>
+      <td class="num ${s.cagr >= 0 ? "pos" : "neg"}">${fmtPct(s.cagr)}</td>
+      <td class="num ${s.total >= 0 ? "pos" : "neg"}">${fmtPct(s.total)}</td>
+      <td class="num"><span class="badge" title="В снимке нет помесячной доходности">нет данных</span></td>
+      <td class="num"><span class="badge" title="В снимке нет истории просадки; ориентир — 10% от 600 000 ₽ = ${fmtRub(s.mdd_equiv)}">не снята</span></td>
+      <td class="num">${fmtRub(s.min)}</td>
+      <td>${riskBadge}${futBadge}</td>
+      <td class="num">${s.subs}</td>
+      <td class="num">${ageYears(s.created).toFixed(1).replace(".", ",")} г.</td>
+    </tr>`;
+  }).join("");
+}
+
+function escapeHtml(t) {
+  return String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function renderCards() {
+  const all = DATA.strategies;
+  const fits = all.filter(s => s.min <= DATA.filters.min_sum_limit && !s.futures && s.ita !== 0);
+  const real = fits.filter(s => !isIndexProduct(s));
+  const best = real.slice().sort((a, b) => b.cagr - a.cagr)[0];
+  const conservative = real.filter(s => s.risk === 1).sort((a, b) => b.cagr - a.cagr)[0];
+  const cashFund = all.find(s => s.name === "Фонды денежного рынка");
+  const cards = [
+    { k: "Стратегий в снимке", v: DATA.count, h: "снято " + DATA.snapshot_date },
+    { k: "В вашем лимите ≤600к без плеча", v: fits.length, h: "может стартовать с вашими деньгами" },
+    { k: "Лучшая из прошедших, доходность/год", v: best ? fmtPct(best.cagr) : "—", h: best ? best.name : "" },
+    { k: "Лучшая консервативная", v: conservative ? fmtPct(conservative.cagr) : "—", h: conservative ? conservative.name : "" },
+    { k: "Просадка 10% от 600к", v: fmtRub(DATA.filters.capital * 0.1), h: "сколько ₽ теряется в худший период" },
+    { k: "«Фонды денежного рынка»", v: cashFund ? fmtPct(cashFund.cagr) : "—", h: "100% деньги: просадка близка к нулю" },
+  ];
+  document.getElementById("cards").innerHTML = cards.map(c =>
+    `<div class="card"><div class="k">${c.k}</div><div class="v">${c.v}</div><div class="h">${c.h}</div></div>`).join("");
+}
+
+function renderBanner() {
+  document.getElementById("banner").innerHTML =
+    `<b>Важно про данные.</b> Каталог comon.ru (Финам Автоследование) недоступен с этой машины — он отдаёт ` +
+    `<code>403</code> на любые запросы, в том числе из браузера. Поэтому дашборд построен на снимке от ` +
+    `<b>${DATA.snapshot_date}</b>, сделанном при последнем доступном сборе. В снимке есть доходность за жизнь ` +
+    `стратегии (среднегодовая и итоговая), минимальный взнос и состав, но <b>нет помесячной доходности</b> ` +
+    `(октябрь и ноябрь 2026) и <b>нет истории максимальной просадки</b>. Соответствующие колонки помечены ` +
+    `«нет данных» — вместо просадки показан ориентир 10% от 600 000 ₽.`;
+  document.getElementById("subtitle").textContent =
+    `Источник: ${DATA.source} · снимок ${DATA.snapshot_date} · ${DATA.count} стратегий · плечо отмечено отдельно`;
+  document.getElementById("stamp").textContent = `снимок ${DATA.snapshot_date}`;
+  document.getElementById("foot").innerHTML =
+    `<b>Как читать.</b> «ИТА» — рейтинг стабильности стратегии на comon: 0 — идеал, 0.00 в снимке — метрик нет. ` +
+    `«Доходность/год» — среднегодовая (CAGR) за жизнь стратегии, до вычета процента от СЧА. ` +
+    `Комиссия 6% годовых от СЧА и тарифы автоследования (2% СЧА + 20% дохода и т. п.) не включены в цифры каталога — ` +
+    `прибавляйте их к своей реальной мечте. Прошлая доходность не гарантирует будущую.<br><br>` +
+    `<b>Данные:</b> снимок ${DATA.snapshot_date}, публикация ${DATA.generated}. Живой сбор блокирован: ` +
+    `сборщик — на машине с российским IP, повторный сбор автоматически при следующей доступности.`;
+}
+
+function renderAll() {
+  document.getElementById("minLbl").textContent = fmtRub(state.minSum);
+  document.getElementById("cagrLbl").textContent = state.cagr > 0 ? "+" + state.cagr + " %" : state.cagr + " %";
+  document.getElementById("itaLbl").textContent = state.ita >= 100 ? "любой" : "лучше −" + state.ita;
+  render();
+  document.querySelectorAll("#sortTabs button").forEach(b => b.classList.toggle("active", b.dataset.sort === state.sort));
+  document.querySelectorAll("th").forEach(th => {
+    const active = th.dataset.sort === state.sort;
+    th.classList.toggle("sorted", active);
+    const a = th.querySelector(".arrow");
+    if (a) a.textContent = active ? (state.dir < 0 ? "▼" : "▲") : "";
+  });
+}
+
+function bind() {
+  document.getElementById("q").oninput = e => { state.q = e.target.value; renderAll(); };
+  document.getElementById("minSum").oninput = e => { state.minSum = +e.target.value; renderAll(); };
+  document.getElementById("cagr").oninput = e => { state.cagr = +e.target.value; renderAll(); };
+  document.getElementById("ita").oninput = e => { state.ita = +e.target.value; renderAll(); };
+  for (const id of ["noFut", "onlyRisk1", "onlyOld"]) {
+    document.getElementById(id).onchange = e => { state[id] = e.target.checked; renderAll(); };
+  }
+  document.getElementById("reset").onclick = () => {
+    Object.assign(state, { q: "", minSum: 600000, cagr: 0, ita: 100, noFut: true, onlyRisk1: false, onlyOld: false, sort: "cagr", dir: -1 });
+    document.getElementById("q").value = "";
+    document.getElementById("minSum").value = 600000;
+    document.getElementById("cagr").value = 0;
+    document.getElementById("ita").value = 100;
+    document.getElementById("noFut").checked = true;
+    document.getElementById("onlyRisk1").checked = false;
+    document.getElementById("onlyOld").checked = false;
+    renderAll();
+  };
+  document.querySelectorAll("#sortTabs button").forEach(b => b.onclick = () => {
+    if (state.sort === b.dataset.sort) state.dir *= -1; else { state.sort = b.dataset.sort; state.dir = -1; }
+    renderAll();
+  });
+  document.querySelectorAll("th[data-sort]").forEach(th => th.onclick = () => {
+    const s = th.dataset.sort;
+    if (s === "octnov" || s === "mdd") return;
+    if (state.sort === s) state.dir *= -1; else { state.sort = s; state.dir = (s === "name" || s === "min") ? 1 : -1; }
+    renderAll();
+  });
+  document.getElementById("btn-md").onclick = () => {
+    const items = DATA.strategies.filter(passFilter).sort((a, b) => b.cagr - a.cagr);
+    const lines = [
+      "# Стратегии Финам Автоследования — отбор",
+      `Снимок ${DATA.snapshot_date}. Фильтры: взнос ≤ ${fmtRub(state.minSum)}, доходность/год ≥ ${state.cagr}%, ` +
+      `без фьючерсов: ${state.noFut ? "да" : "нет"}, только риск 1: ${state.onlyRisk1 ? "да" : "нет"}.`,
+      "", "| Стратегия | Доходность/год | За период | ИТА | Мин. взнос | Риск | Окт+ноя | Макс. просадка |",
+      "|---|---:|---:|---:|---:|---|---|---|",
+      ...items.map(s => `| [${s.name}](${s.url}) | ${fmtPct(s.cagr)} | ${fmtPct(s.total)} | ${s.ita.toFixed(2).replace(".", ",")} | ${fmtRub(s.min)} | ${RISK[s.risk]}${s.futures ? " (плечо)" : ""} | нет данных | не снята |`),
+      "", `Просадка 10% от ${fmtRub(DATA.filters.capital)} = ${fmtRub(DATA.filters.capital * 0.1)}.`,
+      "Помесячная доходность и история просадки недоступны в снимке — comon.ru блокирует сбор (403).",
+    ];
+    const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "finam-strategies.md";
+    a.click();
+  };
+}
+
+// Встроенные данные (актуальный снимок). Если рядом лежит свежий data.json
+// (например, после нового сбора), он подхватывается поверх.
+const EMBEDDED = {"generated":"2026-12-06","source":"comon.ru — Финам Автоследование","snapshot_date":"2026-11-14","stale_note":"Снимок каталога снят 14.11.2026. Живой сбор на дату публикации невозможен: comon.ru и finam.ru отвечают 403 на все автоматические запросы с этого IP. Поэтому фильтры «доходность за октябрь и ноябрь» и «максимальная просадка за весь период» по снимку не проверить — в нём нет помесячной разбивки и истории просадки.","filters":{"mdd_limit":10.0,"capital":600000,"min_sum_limit":600000,"months":["октябрь 2026","ноябрь 2026"]},"count":54,"strategies":[{"id":"127426","name":"Втрендебот - Доллар по плечу","url":"https://www.comon.ru/strategies/127426/","ita":-9.334256119964945,"cagr":150.69059540935288,"total":95.21355275267692,"created":"2025-08-27","subs":43,"min":500000,"risk":2,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Денежные средства","pct":53.0},{"name":"Акции РФ","pct":47.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"128202","name":"Финам Фьючерсный Могул","url":"https://www.comon.ru/strategies/128202/","ita":-7.396780083564699,"cagr":73.02191325882586,"total":69.25267601193836,"created":"2025-10-09","subs":441,"min":495000,"risk":3,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":63.0},{"name":"Денежные средства","pct":37.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"127456","name":"Сила Юань","url":"https://www.comon.ru/strategies/127456/","ita":-7.110073673344353,"cagr":42.65107954150955,"total":54.47955433315039,"created":"2025-09-03","subs":58,"min":20000,"risk":3,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":85.0},{"name":"Денежные средства","pct":15.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":["акции РФ","юань","деньги"]},{"id":"127104","name":"OMEGA INDEX","url":"https://www.comon.ru/strategies/127104/","ita":-7.358631767100224,"cagr":33.44437248005603,"total":39.48951198025563,"created":"2025-07-22","subs":6,"min":1000000,"risk":3,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Облигации","pct":98.0},{"name":"Денежные средства","pct":2.0},{"name":"Фьючерсы","pct":2.0}],"futures":true,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"126704","name":"Эврика !!!","url":"https://www.comon.ru/strategies/126704/","ita":-6.373561630434184,"cagr":31.413242321705592,"total":15.716509446005954,"created":"2025-07-07","subs":0,"min":600000,"risk":3,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Денежные средства","pct":100.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"123229","name":"СилаRUB","url":"https://www.comon.ru/strategies/123229/","ita":-7.269965089474352,"cagr":29.782506381118278,"total":33.00471765613746,"created":"2025-03-03","subs":4,"min":150000,"risk":2,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":77.0},{"name":"Денежные средства","pct":23.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":["акции РФ","деньги","фьючерсы"]},{"id":"127524","name":"Трендовый спекулянт (Futures) #2","url":"https://www.comon.ru/strategies/127524/","ita":-9.962425605103142,"cagr":27.87637964979135,"total":24.740903584721874,"created":"2025-09-17","subs":0,"min":50000,"risk":3,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":54.0},{"name":"Денежные средства","pct":46.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"126402","name":"QuantPro Momentum","url":"https://www.comon.ru/strategies/126402/","ita":-5.277326856864117,"cagr":27.36948319473673,"total":30.551283771051473,"created":"2025-06-30","subs":1,"min":367000,"risk":2,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":56.0},{"name":"Денежные средства","pct":43.0},{"name":"Фьючерсы","pct":18.0}],"futures":true,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"128005","name":"Eridan yuan","url":"https://www.comon.ru/strategies/128005/","ita":-5.162146964009134,"cagr":23.54330755568128,"total":21.730878115417273,"created":"2025-10-07","subs":0,"min":130000,"risk":3,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":84.0},{"name":"Денежные средства","pct":16.0},{"name":"Фьючерсы","pct":-4.0}],"futures":true,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"127227","name":"Накопления","url":"https://www.comon.ru/strategies/127227/","ita":-3.5833791276053004,"cagr":19.74310007195157,"total":20.730195606686898,"created":"2025-08-07","subs":0,"min":415000,"risk":3,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Облигации","pct":77.0},{"name":"Денежные средства","pct":23.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"120758","name":"Искусственный Интеллект от ФИНИС - AISFin.RU","url":"https://www.comon.ru/strategies/120758/","ita":-2.0980852308214,"cagr":19.571466096010592,"total":17.53611788236613,"created":"2024-10-11","subs":0,"min":300000,"risk":3,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Облигации","pct":100.0},{"name":"Денежные средства","pct":0.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":["акции","деньги","алго"]},{"id":"121202","name":"ОФЗ Рантье","url":"https://www.comon.ru/strategies/121202/","ita":-9.411368424716375,"cagr":19.172662934945794,"total":4.4443663222882845,"created":"2024-10-30","subs":2,"min":1275000,"risk":2,"tariffs":"3% годовых от СЧА","portfolio":[{"name":"Облигации","pct":89.0},{"name":"Акции РФ","pct":11.0},{"name":"Денежные средства","pct":0.0},{"name":"Фьючерсы","pct":-2.0}],"futures":true,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"112823","name":"Интелквант Алгоритмическая","url":"https://www.comon.ru/strategies/112823/","ita":-8.854974067734302,"cagr":18.74525285876627,"total":18.34719847872359,"created":"2023-01-23","subs":0,"min":8590000,"risk":2,"tariffs":"2% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":84.0},{"name":"Облигации","pct":14.0},{"name":"Фьючерсы","pct":3.0},{"name":"Денежные средства","pct":2.0}],"futures":true,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"123301","name":"RASSVET CAPITAL","url":"https://www.comon.ru/strategies/123301/","ita":-7.591686282947414,"cagr":18.099404505280823,"total":15.434220729459792,"created":"2025-03-06","subs":3,"min":385000,"risk":2,"tariffs":"2% годовых от СЧА + 20% от инвестиционного дохода в рублях, списывается раз в месяц","portfolio":[{"name":"Акции РФ","pct":71.0},{"name":"Облигации","pct":29.0},{"name":"Денежные средства","pct":0.0},{"name":"Фьючерсы","pct":-2.0}],"futures":true,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"121137","name":"Фонды денежного рынка","url":"https://www.comon.ru/strategies/121137/","ita":-0.6160391536387769,"cagr":17.52665802426334,"total":15.272221495210303,"created":"2024-10-22","subs":188,"min":10000,"risk":1,"tariffs":"0,01% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":100.0},{"name":"Денежные средства","pct":0.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"122918","name":"Консервативный капитал","url":"https://www.comon.ru/strategies/122918/","ita":-0.005648706916844076,"cagr":17.501845611642874,"total":15.319199057716215,"created":"2025-02-09","subs":3,"min":3000,"risk":1,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":98.0},{"name":"Денежные средства","pct":2.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"113504","name":"Портфель Сберегательный","url":"https://www.comon.ru/strategies/113504/","ita":-7.93309445642506,"cagr":17.41465484432463,"total":9.87545726843846,"created":"2023-03-09","subs":0,"min":95000,"risk":2,"tariffs":"1% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":70.0},{"name":"Облигации","pct":29.0},{"name":"Денежные средства","pct":0.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"117105","name":"Сбалансированный Рост","url":"https://www.comon.ru/strategies/117105/","ita":-8.40975485357981,"cagr":17.32951744732185,"total":17.9706609719831,"created":"2024-01-21","subs":3,"min":50000,"risk":2,"tariffs":"4% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":85.0},{"name":"Облигации","pct":15.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"116402","name":"STORM index","url":"https://www.comon.ru/strategies/116402/","ita":-8.312234249296516,"cagr":16.56089713603248,"total":14.48446799191676,"created":"2023-12-15","subs":0,"min":90000,"risk":1,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Денежные средства","pct":100.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"117109","name":"Депозитный портфель","url":"https://www.comon.ru/strategies/117109/","ita":-1.7048550526721844,"cagr":16.243697845275374,"total":11.6381422867031,"created":"2024-01-22","subs":4,"min":30000,"risk":2,"tariffs":"2% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":74.0},{"name":"Облигации","pct":26.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"117708","name":"Консервативная Плюс","url":"https://www.comon.ru/strategies/117708/","ita":-8.19101173878493,"cagr":15.981598138260832,"total":8.838475913250576,"created":"2024-02-07","subs":23,"min":300000,"risk":2,"tariffs":"2% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":64.0},{"name":"Облигации","pct":35.0},{"name":"Денежные средства","pct":0.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"128501","name":"Валютная система","url":"https://www.comon.ru/strategies/128501/","ita":-0.08809701458993029,"cagr":15.350471668067645,"total":15.19026298285615,"created":"2025-10-22","subs":3,"min":1000,"risk":1,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":100.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"119619","name":"AAA Bonds","url":"https://www.comon.ru/strategies/119619/","ita":-9.36471712519425,"cagr":15.090907921599172,"total":4.597562910403807,"created":"2024-08-14","subs":15,"min":565000,"risk":2,"tariffs":"1% годовых от СЧА + 10% от инвестиционного дохода в рублях, списывается раз в квартал","portfolio":[{"name":"Облигации","pct":94.0},{"name":"Акции РФ","pct":6.0},{"name":"Денежные средства","pct":0.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"126018","name":"Гарпун","url":"https://www.comon.ru/strategies/126018/","ita":-0.20858475580987648,"cagr":14.9449156899367,"total":14.31123951747859,"created":"2025-06-23","subs":0,"min":100000,"risk":1,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":100.0},{"name":"Денежные средства","pct":0.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"119002","name":"B90_Invest_TRUST","url":"https://www.comon.ru/strategies/119002/","ita":-6.699393019067608,"cagr":14.907070301502689,"total":14.085302794689959,"created":"2024-06-20","subs":0,"min":1000000,"risk":2,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Облигации","pct":100.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"122302","name":"Bond index","url":"https://www.comon.ru/strategies/122302/","ita":-7.439035663267085,"cagr":14.437093739711738,"total":2.2008388319835426,"created":"2024-12-12","subs":10,"min":500000,"risk":1,"tariffs":"1% годовых от СЧА + 10% от инвестиционного дохода в рублях, списывается раз в месяц","portfolio":[{"name":"Облигации","pct":88.0},{"name":"Акции РФ","pct":12.0},{"name":"Денежные средства","pct":0.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"121208","name":"Лестница ОФЗ","url":"https://www.comon.ru/strategies/121208/","ita":-0.2721802282131347,"cagr":14.419639146935936,"total":11.729931932731951,"created":"2024-10-30","subs":0,"min":100000,"risk":1,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":99.0},{"name":"Денежные средства","pct":1.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"120703","name":"Копилка инвестора","url":"https://www.comon.ru/strategies/120703/","ita":-8.312594914262295,"cagr":14.036628217935565,"total":10.114118851428898,"created":"2024-09-23","subs":0,"min":10000,"risk":1,"tariffs":"3% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":100.0},{"name":"Денежные средства","pct":0.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"116124","name":"Копилка 20/80","url":"https://www.comon.ru/strategies/116124/","ita":-3.7252569518955405,"cagr":13.992299371284611,"total":13.851570804235337,"created":"2023-11-02","subs":0,"min":100000,"risk":1,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":100.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"107983","name":"El-Primero Light","url":"https://www.comon.ru/strategies/107983/","ita":-7.142184220003524,"cagr":13.598188676848476,"total":13.133699910450925,"created":"2022-02-17","subs":5,"min":200000,"risk":1,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":101.0},{"name":"Денежные средства","pct":-1.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"119539","name":"Облигации. Купоны каждый месяц","url":"https://www.comon.ru/strategies/119539/","ita":-5.874059939411213,"cagr":13.42572849708601,"total":8.948132850941647,"created":"2024-08-01","subs":2,"min":50000,"risk":3,"tariffs":"3% годовых от СЧА","portfolio":[{"name":"Облигации","pct":100.0},{"name":"Денежные средства","pct":0.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"122920","name":"Верное решение","url":"https://www.comon.ru/strategies/122920/","ita":-9.002455181271515,"cagr":13.015067482056919,"total":4.011183915668837,"created":"2025-02-10","subs":32,"min":300000,"risk":2,"tariffs":"2% годовых от СЧА","portfolio":[{"name":"Облигации","pct":100.0},{"name":"Денежные средства","pct":0.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"120413","name":"АО Дивиденды","url":"https://www.comon.ru/strategies/120413/","ita":-9.652230566392637,"cagr":12.99803193096567,"total":13.361852224681137,"created":"2024-09-19","subs":0,"min":100000,"risk":1,"tariffs":"2% годовых от СЧА + 20% от инвестиционного дохода в рублях, списывается раз в месяц","portfolio":[{"name":"Акции РФ","pct":95.0},{"name":"Денежные средства","pct":5.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"119229","name":"AAA+++","url":"https://www.comon.ru/strategies/119229/","ita":-9.905243010432264,"cagr":12.610634549946308,"total":3.439591995281921,"created":"2024-07-11","subs":0,"min":430000,"risk":2,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Облигации","pct":69.0},{"name":"Акции РФ","pct":31.0},{"name":"Денежные средства","pct":0.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"112208","name":"Индексная ETF","url":"https://www.comon.ru/strategies/112208/","ita":-4.022091575571164,"cagr":12.247779579493233,"total":11.224926353684971,"created":"2022-12-13","subs":1,"min":215000,"risk":3,"tariffs":"2% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":100.0},{"name":"Денежные средства","pct":0.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"109914","name":"Купонная зарплата","url":"https://www.comon.ru/strategies/109914/","ita":-3.1632443044187064,"cagr":11.86840986215374,"total":10.933567957595102,"created":"2022-07-01","subs":1,"min":100000,"risk":1,"tariffs":"1% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":61.0},{"name":"Облигации","pct":39.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"111547","name":"Delta Hedge Fund","url":"https://www.comon.ru/strategies/111547/","ita":-4.987641482968766,"cagr":11.308014021930646,"total":4.1437947486969495,"created":"2022-11-02","subs":0,"min":50000,"risk":1,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":74.0},{"name":"Облигации","pct":30.0},{"name":"Денежные средства","pct":-4.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"115625","name":"Облигации. Выше инфляции","url":"https://www.comon.ru/strategies/115625/","ita":-1.5874105883183203,"cagr":11.20748838668002,"total":8.648371908935303,"created":"2023-09-28","subs":0,"min":50000,"risk":2,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Облигации","pct":85.0},{"name":"Денежные средства","pct":15.0},{"name":"Фьючерсы","pct":-9.0}],"futures":true,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"116123","name":"Копилка 40/60","url":"https://www.comon.ru/strategies/116123/","ita":-9.814238251580637,"cagr":11.111074548839639,"total":12.156033022799196,"created":"2023-11-02","subs":0,"min":100000,"risk":1,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":100.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"120412","name":"АО Купонная зарплата","url":"https://www.comon.ru/strategies/120412/","ita":-4.600542931874607,"cagr":10.866660627171253,"total":8.549789573713774,"created":"2024-09-19","subs":0,"min":135000,"risk":3,"tariffs":"2% годовых от СЧА","portfolio":[{"name":"Облигации","pct":61.0},{"name":"Денежные средства","pct":39.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"127519","name":"AlgoTrend_IIS","url":"https://www.comon.ru/strategies/127519/","ita":-7.39847540373522,"cagr":10.5254245466955,"total":15.7406932709908,"created":"2025-09-16","subs":0,"min":1643000,"risk":3,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Облигации","pct":62.0},{"name":"Акции РФ","pct":26.0},{"name":"Денежные средства","pct":12.0},{"name":"Фьючерсы","pct":3.0}],"futures":true,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"111081","name":"AntiDeposit","url":"https://www.comon.ru/strategies/111081/","ita":-2.381313667955117,"cagr":10.50887994177856,"total":11.959463641820323,"created":"2022-09-14","subs":0,"min":100000,"risk":2,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Облигации","pct":100.0},{"name":"Денежные средства","pct":0.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"129032","name":"Инвест Стандарт","url":"https://www.comon.ru/strategies/129032/","ita":-7.28747817361701,"cagr":10.4748856481379,"total":10.597487946500861,"created":"2025-11-12","subs":0,"min":4552000,"risk":3,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":78.0},{"name":"Облигации","pct":21.0},{"name":"Денежные средства","pct":1.0},{"name":"Фьючерсы","pct":1.0}],"futures":true,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"125002","name":"QuantPro Акции","url":"https://www.comon.ru/strategies/125002/","ita":-3.879758832402773,"cagr":9.646410635166625,"total":7.96146390192829,"created":"2025-05-14","subs":1,"min":306000,"risk":1,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":63.0},{"name":"Облигации","pct":39.0},{"name":"Денежные средства","pct":-2.0},{"name":"Фьючерсы","pct":-5.0}],"futures":true,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"10810","name":"Накопительная на 3 года","url":"https://www.comon.ru/strategies/10810/","ita":-7.396603940826936,"cagr":8.081719677409627,"total":14.704152056333285,"created":"2015-06-04","subs":27,"min":35000,"risk":2,"tariffs":"1% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":63.0},{"name":"Облигации","pct":34.0},{"name":"Денежные средства","pct":3.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"16415","name":"Портфель №4: «ОБЛИГАЦИИ»","url":"https://www.comon.ru/strategies/16415/","ita":-9.597568809396014,"cagr":7.553249115074823,"total":5.230384326089332,"created":"2019-08-07","subs":7,"min":50000,"risk":2,"tariffs":"1% годовых от СЧА","portfolio":[{"name":"Облигации","pct":64.0},{"name":"Акции РФ","pct":36.0},{"name":"Денежные средства","pct":0.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"112409","name":"Ежемесячный доход. рубли","url":"https://www.comon.ru/strategies/112409/","ita":-7.981174864093314,"cagr":7.451641079867022,"total":6.631296782647156,"created":"2022-12-20","subs":7,"min":100000,"risk":2,"tariffs":"1% годовых от СЧА + 10% от инвестиционного дохода в рублях, списывается раз в месяц","portfolio":[{"name":"Облигации","pct":99.0},{"name":"Денежные средства","pct":1.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"115025","name":"Десять ступеней вверх","url":"https://www.comon.ru/strategies/115025/","ita":-2.9352849909726957,"cagr":3.563164795272833,"total":12.145619528698193,"created":"2023-08-07","subs":0,"min":610000,"risk":1,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Акции РФ","pct":100.0},{"name":"Денежные средства","pct":0.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"122603","name":"Трейдинг по волнам","url":"https://www.comon.ru/strategies/122603/","ita":-7.127925339197745,"cagr":1.6464764092104733,"total":-3.6146351788088227,"created":"2025-01-21","subs":0,"min":10000,"risk":1,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Денежные средства","pct":100.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"111040","name":"Нерушимая Крепость","url":"https://www.comon.ru/strategies/111040/","ita":0.0,"cagr":0.0,"total":0.0,"created":"2022-09-05","subs":0,"min":300000,"risk":1,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Денежные средства","pct":100.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"122504","name":"Macan","url":"https://www.comon.ru/strategies/122504/","ita":0.0,"cagr":0.0,"total":0.0,"created":"2025-01-13","subs":0,"min":100000,"risk":3,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Прочее","pct":100.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"121139","name":"Акции России Сырьевики","url":"https://www.comon.ru/strategies/121139/","ita":0.0,"cagr":0.0,"total":0.0,"created":"2024-10-28","subs":0,"min":30000,"risk":1,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Денежные средства","pct":100.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"119213","name":"Взрослый инвестор RUB","url":"https://www.comon.ru/strategies/119213/","ita":0.0,"cagr":0.0,"total":0.0,"created":"2024-07-06","subs":0,"min":100000,"risk":1,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Денежные средства","pct":100.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]},{"id":"110326","name":"АМАНАТ","url":"https://www.comon.ru/strategies/110326/","ita":-3.7638607934776247,"cagr":-0.8930613014838884,"total":0.0,"created":"2022-08-05","subs":0,"min":10000,"risk":1,"tariffs":"6% годовых от СЧА","portfolio":[{"name":"Денежные средства","pct":100.0}],"futures":false,"capital":600000,"mdd_equiv":60000,"labels":[]}]};
+
+async function load() {
+  let data = EMBEDDED;
+  try {
+    const r = await fetch("data.json", { cache: "no-store" });
+    if (r.ok) data = await r.json();
+  } catch { /* file:// или нет интернета — остаёмся на встроенных */ }
+  if (!data) throw new Error("нет ни встроенных данных, ни data.json");
+  DATA = data;
+  renderBanner(); renderCards(); bind(); renderAll();
+}
+
+load().catch(err => {
+  document.getElementById("subtitle").textContent = "Не удалось загрузить данные: " + err.message;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1536 @@
+{
+ "generated": "2026-12-06",
+ "source": "comon.ru — Финам Автоследование",
+ "snapshot_date": "2026-11-14",
+ "stale_note": "Снимок каталога снят 14.11.2026. Живой сбор на дату публикации невозможен: comon.ru и finam.ru отвечают 403 на все автоматические запросы с этого IP. Поэтому фильтры «доходность за октябрь и ноябрь» и «максимальная просадка за весь период» по снимку не проверить — в нём нет помесячной разбивки и истории просадки.",
+ "filters": {
+  "mdd_limit": 10.0,
+  "capital": 600000,
+  "min_sum_limit": 600000,
+  "months": [
+   "октябрь 2026",
+   "ноябрь 2026"
+  ]
+ },
+ "count": 54,
+ "strategies": [
+  {
+   "id": "127426",
+   "name": "Втрендебот - Доллар по плечу",
+   "url": "https://www.comon.ru/strategies/127426/",
+   "ita": -9.334256119964945,
+   "cagr": 150.69059540935288,
+   "total": 95.21355275267692,
+   "created": "2025-08-27",
+   "subs": 43,
+   "min": 500000,
+   "risk": 2,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Денежные средства",
+     "pct": 53.0
+    },
+    {
+     "name": "Акции РФ",
+     "pct": 47.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "128202",
+   "name": "Финам Фьючерсный Могул",
+   "url": "https://www.comon.ru/strategies/128202/",
+   "ita": -7.396780083564699,
+   "cagr": 73.02191325882586,
+   "total": 69.25267601193836,
+   "created": "2025-10-09",
+   "subs": 441,
+   "min": 495000,
+   "risk": 3,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 63.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 37.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "127456",
+   "name": "Сила Юань",
+   "url": "https://www.comon.ru/strategies/127456/",
+   "ita": -7.110073673344353,
+   "cagr": 42.65107954150955,
+   "total": 54.47955433315039,
+   "created": "2025-09-03",
+   "subs": 58,
+   "min": 20000,
+   "risk": 3,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 85.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 15.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": [
+    "акции РФ",
+    "юань",
+    "деньги"
+   ]
+  },
+  {
+   "id": "127104",
+   "name": "OMEGA INDEX",
+   "url": "https://www.comon.ru/strategies/127104/",
+   "ita": -7.358631767100224,
+   "cagr": 33.44437248005603,
+   "total": 39.48951198025563,
+   "created": "2025-07-22",
+   "subs": 6,
+   "min": 1000000,
+   "risk": 3,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Облигации",
+     "pct": 98.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 2.0
+    },
+    {
+     "name": "Фьючерсы",
+     "pct": 2.0
+    }
+   ],
+   "futures": true,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "126704",
+   "name": "Эврика !!!",
+   "url": "https://www.comon.ru/strategies/126704/",
+   "ita": -6.373561630434184,
+   "cagr": 31.413242321705592,
+   "total": 15.716509446005954,
+   "created": "2025-07-07",
+   "subs": 0,
+   "min": 600000,
+   "risk": 3,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Денежные средства",
+     "pct": 100.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "123229",
+   "name": "СилаRUB",
+   "url": "https://www.comon.ru/strategies/123229/",
+   "ita": -7.269965089474352,
+   "cagr": 29.782506381118278,
+   "total": 33.00471765613746,
+   "created": "2025-03-03",
+   "subs": 4,
+   "min": 150000,
+   "risk": 2,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 77.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 23.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": [
+    "акции РФ",
+    "деньги",
+    "фьючерсы"
+   ]
+  },
+  {
+   "id": "127524",
+   "name": "Трендовый спекулянт (Futures) #2",
+   "url": "https://www.comon.ru/strategies/127524/",
+   "ita": -9.962425605103142,
+   "cagr": 27.87637964979135,
+   "total": 24.740903584721874,
+   "created": "2025-09-17",
+   "subs": 0,
+   "min": 50000,
+   "risk": 3,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 54.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 46.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "126402",
+   "name": "QuantPro Momentum",
+   "url": "https://www.comon.ru/strategies/126402/",
+   "ita": -5.277326856864117,
+   "cagr": 27.36948319473673,
+   "total": 30.551283771051473,
+   "created": "2025-06-30",
+   "subs": 1,
+   "min": 367000,
+   "risk": 2,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 56.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 43.0
+    },
+    {
+     "name": "Фьючерсы",
+     "pct": 18.0
+    }
+   ],
+   "futures": true,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "128005",
+   "name": "Eridan yuan",
+   "url": "https://www.comon.ru/strategies/128005/",
+   "ita": -5.162146964009134,
+   "cagr": 23.54330755568128,
+   "total": 21.730878115417273,
+   "created": "2025-10-07",
+   "subs": 0,
+   "min": 130000,
+   "risk": 3,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 84.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 16.0
+    },
+    {
+     "name": "Фьючерсы",
+     "pct": -4.0
+    }
+   ],
+   "futures": true,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "127227",
+   "name": "Накопления",
+   "url": "https://www.comon.ru/strategies/127227/",
+   "ita": -3.5833791276053004,
+   "cagr": 19.74310007195157,
+   "total": 20.730195606686898,
+   "created": "2025-08-07",
+   "subs": 0,
+   "min": 415000,
+   "risk": 3,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Облигации",
+     "pct": 77.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 23.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "120758",
+   "name": "Искусственный Интеллект от ФИНИС - AISFin.RU",
+   "url": "https://www.comon.ru/strategies/120758/",
+   "ita": -2.0980852308214,
+   "cagr": 19.571466096010592,
+   "total": 17.53611788236613,
+   "created": "2024-10-11",
+   "subs": 0,
+   "min": 300000,
+   "risk": 3,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Облигации",
+     "pct": 100.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": [
+    "акции",
+    "деньги",
+    "алго"
+   ]
+  },
+  {
+   "id": "121202",
+   "name": "ОФЗ Рантье",
+   "url": "https://www.comon.ru/strategies/121202/",
+   "ita": -9.411368424716375,
+   "cagr": 19.172662934945794,
+   "total": 4.4443663222882845,
+   "created": "2024-10-30",
+   "subs": 2,
+   "min": 1275000,
+   "risk": 2,
+   "tariffs": "3% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Облигации",
+     "pct": 89.0
+    },
+    {
+     "name": "Акции РФ",
+     "pct": 11.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    },
+    {
+     "name": "Фьючерсы",
+     "pct": -2.0
+    }
+   ],
+   "futures": true,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "112823",
+   "name": "Интелквант Алгоритмическая",
+   "url": "https://www.comon.ru/strategies/112823/",
+   "ita": -8.854974067734302,
+   "cagr": 18.74525285876627,
+   "total": 18.34719847872359,
+   "created": "2023-01-23",
+   "subs": 0,
+   "min": 8590000,
+   "risk": 2,
+   "tariffs": "2% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 84.0
+    },
+    {
+     "name": "Облигации",
+     "pct": 14.0
+    },
+    {
+     "name": "Фьючерсы",
+     "pct": 3.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 2.0
+    }
+   ],
+   "futures": true,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "123301",
+   "name": "RASSVET CAPITAL",
+   "url": "https://www.comon.ru/strategies/123301/",
+   "ita": -7.591686282947414,
+   "cagr": 18.099404505280823,
+   "total": 15.434220729459792,
+   "created": "2025-03-06",
+   "subs": 3,
+   "min": 385000,
+   "risk": 2,
+   "tariffs": "2% годовых от СЧА + 20% от инвестиционного дохода в рублях, списывается раз в месяц",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 71.0
+    },
+    {
+     "name": "Облигации",
+     "pct": 29.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    },
+    {
+     "name": "Фьючерсы",
+     "pct": -2.0
+    }
+   ],
+   "futures": true,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "121137",
+   "name": "Фонды денежного рынка",
+   "url": "https://www.comon.ru/strategies/121137/",
+   "ita": -0.6160391536387769,
+   "cagr": 17.52665802426334,
+   "total": 15.272221495210303,
+   "created": "2024-10-22",
+   "subs": 188,
+   "min": 10000,
+   "risk": 1,
+   "tariffs": "0,01% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 100.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "122918",
+   "name": "Консервативный капитал",
+   "url": "https://www.comon.ru/strategies/122918/",
+   "ita": -0.005648706916844076,
+   "cagr": 17.501845611642874,
+   "total": 15.319199057716215,
+   "created": "2025-02-09",
+   "subs": 3,
+   "min": 3000,
+   "risk": 1,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 98.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 2.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "113504",
+   "name": "Портфель Сберегательный",
+   "url": "https://www.comon.ru/strategies/113504/",
+   "ita": -7.93309445642506,
+   "cagr": 17.41465484432463,
+   "total": 9.87545726843846,
+   "created": "2023-03-09",
+   "subs": 0,
+   "min": 95000,
+   "risk": 2,
+   "tariffs": "1% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 70.0
+    },
+    {
+     "name": "Облигации",
+     "pct": 29.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "117105",
+   "name": "Сбалансированный Рост",
+   "url": "https://www.comon.ru/strategies/117105/",
+   "ita": -8.40975485357981,
+   "cagr": 17.32951744732185,
+   "total": 17.9706609719831,
+   "created": "2024-01-21",
+   "subs": 3,
+   "min": 50000,
+   "risk": 2,
+   "tariffs": "4% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 85.0
+    },
+    {
+     "name": "Облигации",
+     "pct": 15.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "116402",
+   "name": "STORM index",
+   "url": "https://www.comon.ru/strategies/116402/",
+   "ita": -8.312234249296516,
+   "cagr": 16.56089713603248,
+   "total": 14.48446799191676,
+   "created": "2023-12-15",
+   "subs": 0,
+   "min": 90000,
+   "risk": 1,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Денежные средства",
+     "pct": 100.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "117109",
+   "name": "Депозитный портфель",
+   "url": "https://www.comon.ru/strategies/117109/",
+   "ita": -1.7048550526721844,
+   "cagr": 16.243697845275374,
+   "total": 11.6381422867031,
+   "created": "2024-01-22",
+   "subs": 4,
+   "min": 30000,
+   "risk": 2,
+   "tariffs": "2% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 74.0
+    },
+    {
+     "name": "Облигации",
+     "pct": 26.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "117708",
+   "name": "Консервативная Плюс",
+   "url": "https://www.comon.ru/strategies/117708/",
+   "ita": -8.19101173878493,
+   "cagr": 15.981598138260832,
+   "total": 8.838475913250576,
+   "created": "2024-02-07",
+   "subs": 23,
+   "min": 300000,
+   "risk": 2,
+   "tariffs": "2% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 64.0
+    },
+    {
+     "name": "Облигации",
+     "pct": 35.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "128501",
+   "name": "Валютная система",
+   "url": "https://www.comon.ru/strategies/128501/",
+   "ita": -0.08809701458993029,
+   "cagr": 15.350471668067645,
+   "total": 15.19026298285615,
+   "created": "2025-10-22",
+   "subs": 3,
+   "min": 1000,
+   "risk": 1,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 100.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "119619",
+   "name": "AAA Bonds",
+   "url": "https://www.comon.ru/strategies/119619/",
+   "ita": -9.36471712519425,
+   "cagr": 15.090907921599172,
+   "total": 4.597562910403807,
+   "created": "2024-08-14",
+   "subs": 15,
+   "min": 565000,
+   "risk": 2,
+   "tariffs": "1% годовых от СЧА + 10% от инвестиционного дохода в рублях, списывается раз в квартал",
+   "portfolio": [
+    {
+     "name": "Облигации",
+     "pct": 94.0
+    },
+    {
+     "name": "Акции РФ",
+     "pct": 6.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "126018",
+   "name": "Гарпун",
+   "url": "https://www.comon.ru/strategies/126018/",
+   "ita": -0.20858475580987648,
+   "cagr": 14.9449156899367,
+   "total": 14.31123951747859,
+   "created": "2025-06-23",
+   "subs": 0,
+   "min": 100000,
+   "risk": 1,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 100.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "119002",
+   "name": "B90_Invest_TRUST",
+   "url": "https://www.comon.ru/strategies/119002/",
+   "ita": -6.699393019067608,
+   "cagr": 14.907070301502689,
+   "total": 14.085302794689959,
+   "created": "2024-06-20",
+   "subs": 0,
+   "min": 1000000,
+   "risk": 2,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Облигации",
+     "pct": 100.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "122302",
+   "name": "Bond index",
+   "url": "https://www.comon.ru/strategies/122302/",
+   "ita": -7.439035663267085,
+   "cagr": 14.437093739711738,
+   "total": 2.2008388319835426,
+   "created": "2024-12-12",
+   "subs": 10,
+   "min": 500000,
+   "risk": 1,
+   "tariffs": "1% годовых от СЧА + 10% от инвестиционного дохода в рублях, списывается раз в месяц",
+   "portfolio": [
+    {
+     "name": "Облигации",
+     "pct": 88.0
+    },
+    {
+     "name": "Акции РФ",
+     "pct": 12.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "121208",
+   "name": "Лестница ОФЗ",
+   "url": "https://www.comon.ru/strategies/121208/",
+   "ita": -0.2721802282131347,
+   "cagr": 14.419639146935936,
+   "total": 11.729931932731951,
+   "created": "2024-10-30",
+   "subs": 0,
+   "min": 100000,
+   "risk": 1,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 99.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 1.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "120703",
+   "name": "Копилка инвестора",
+   "url": "https://www.comon.ru/strategies/120703/",
+   "ita": -8.312594914262295,
+   "cagr": 14.036628217935565,
+   "total": 10.114118851428898,
+   "created": "2024-09-23",
+   "subs": 0,
+   "min": 10000,
+   "risk": 1,
+   "tariffs": "3% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 100.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "116124",
+   "name": "Копилка 20/80",
+   "url": "https://www.comon.ru/strategies/116124/",
+   "ita": -3.7252569518955405,
+   "cagr": 13.992299371284611,
+   "total": 13.851570804235337,
+   "created": "2023-11-02",
+   "subs": 0,
+   "min": 100000,
+   "risk": 1,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 100.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "107983",
+   "name": "El-Primero Light",
+   "url": "https://www.comon.ru/strategies/107983/",
+   "ita": -7.142184220003524,
+   "cagr": 13.598188676848476,
+   "total": 13.133699910450925,
+   "created": "2022-02-17",
+   "subs": 5,
+   "min": 200000,
+   "risk": 1,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 101.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": -1.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "119539",
+   "name": "Облигации. Купоны каждый месяц",
+   "url": "https://www.comon.ru/strategies/119539/",
+   "ita": -5.874059939411213,
+   "cagr": 13.42572849708601,
+   "total": 8.948132850941647,
+   "created": "2024-08-01",
+   "subs": 2,
+   "min": 50000,
+   "risk": 3,
+   "tariffs": "3% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Облигации",
+     "pct": 100.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "122920",
+   "name": "Верное решение",
+   "url": "https://www.comon.ru/strategies/122920/",
+   "ita": -9.002455181271515,
+   "cagr": 13.015067482056919,
+   "total": 4.011183915668837,
+   "created": "2025-02-10",
+   "subs": 32,
+   "min": 300000,
+   "risk": 2,
+   "tariffs": "2% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Облигации",
+     "pct": 100.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "120413",
+   "name": "АО Дивиденды",
+   "url": "https://www.comon.ru/strategies/120413/",
+   "ita": -9.652230566392637,
+   "cagr": 12.99803193096567,
+   "total": 13.361852224681137,
+   "created": "2024-09-19",
+   "subs": 0,
+   "min": 100000,
+   "risk": 1,
+   "tariffs": "2% годовых от СЧА + 20% от инвестиционного дохода в рублях, списывается раз в месяц",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 95.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 5.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "119229",
+   "name": "AAA+++",
+   "url": "https://www.comon.ru/strategies/119229/",
+   "ita": -9.905243010432264,
+   "cagr": 12.610634549946308,
+   "total": 3.439591995281921,
+   "created": "2024-07-11",
+   "subs": 0,
+   "min": 430000,
+   "risk": 2,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Облигации",
+     "pct": 69.0
+    },
+    {
+     "name": "Акции РФ",
+     "pct": 31.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "112208",
+   "name": "Индексная ETF",
+   "url": "https://www.comon.ru/strategies/112208/",
+   "ita": -4.022091575571164,
+   "cagr": 12.247779579493233,
+   "total": 11.224926353684971,
+   "created": "2022-12-13",
+   "subs": 1,
+   "min": 215000,
+   "risk": 3,
+   "tariffs": "2% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 100.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "109914",
+   "name": "Купонная зарплата",
+   "url": "https://www.comon.ru/strategies/109914/",
+   "ita": -3.1632443044187064,
+   "cagr": 11.86840986215374,
+   "total": 10.933567957595102,
+   "created": "2022-07-01",
+   "subs": 1,
+   "min": 100000,
+   "risk": 1,
+   "tariffs": "1% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 61.0
+    },
+    {
+     "name": "Облигации",
+     "pct": 39.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "111547",
+   "name": "Delta Hedge Fund",
+   "url": "https://www.comon.ru/strategies/111547/",
+   "ita": -4.987641482968766,
+   "cagr": 11.308014021930646,
+   "total": 4.1437947486969495,
+   "created": "2022-11-02",
+   "subs": 0,
+   "min": 50000,
+   "risk": 1,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 74.0
+    },
+    {
+     "name": "Облигации",
+     "pct": 30.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": -4.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "115625",
+   "name": "Облигации. Выше инфляции",
+   "url": "https://www.comon.ru/strategies/115625/",
+   "ita": -1.5874105883183203,
+   "cagr": 11.20748838668002,
+   "total": 8.648371908935303,
+   "created": "2023-09-28",
+   "subs": 0,
+   "min": 50000,
+   "risk": 2,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Облигации",
+     "pct": 85.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 15.0
+    },
+    {
+     "name": "Фьючерсы",
+     "pct": -9.0
+    }
+   ],
+   "futures": true,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "116123",
+   "name": "Копилка 40/60",
+   "url": "https://www.comon.ru/strategies/116123/",
+   "ita": -9.814238251580637,
+   "cagr": 11.111074548839639,
+   "total": 12.156033022799196,
+   "created": "2023-11-02",
+   "subs": 0,
+   "min": 100000,
+   "risk": 1,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 100.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "120412",
+   "name": "АО Купонная зарплата",
+   "url": "https://www.comon.ru/strategies/120412/",
+   "ita": -4.600542931874607,
+   "cagr": 10.866660627171253,
+   "total": 8.549789573713774,
+   "created": "2024-09-19",
+   "subs": 0,
+   "min": 135000,
+   "risk": 3,
+   "tariffs": "2% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Облигации",
+     "pct": 61.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 39.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "127519",
+   "name": "AlgoTrend_IIS",
+   "url": "https://www.comon.ru/strategies/127519/",
+   "ita": -7.39847540373522,
+   "cagr": 10.5254245466955,
+   "total": 15.7406932709908,
+   "created": "2025-09-16",
+   "subs": 0,
+   "min": 1643000,
+   "risk": 3,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Облигации",
+     "pct": 62.0
+    },
+    {
+     "name": "Акции РФ",
+     "pct": 26.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 12.0
+    },
+    {
+     "name": "Фьючерсы",
+     "pct": 3.0
+    }
+   ],
+   "futures": true,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "111081",
+   "name": "AntiDeposit",
+   "url": "https://www.comon.ru/strategies/111081/",
+   "ita": -2.381313667955117,
+   "cagr": 10.50887994177856,
+   "total": 11.959463641820323,
+   "created": "2022-09-14",
+   "subs": 0,
+   "min": 100000,
+   "risk": 2,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Облигации",
+     "pct": 100.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "129032",
+   "name": "Инвест Стандарт",
+   "url": "https://www.comon.ru/strategies/129032/",
+   "ita": -7.28747817361701,
+   "cagr": 10.4748856481379,
+   "total": 10.597487946500861,
+   "created": "2025-11-12",
+   "subs": 0,
+   "min": 4552000,
+   "risk": 3,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 78.0
+    },
+    {
+     "name": "Облигации",
+     "pct": 21.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 1.0
+    },
+    {
+     "name": "Фьючерсы",
+     "pct": 1.0
+    }
+   ],
+   "futures": true,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "125002",
+   "name": "QuantPro Акции",
+   "url": "https://www.comon.ru/strategies/125002/",
+   "ita": -3.879758832402773,
+   "cagr": 9.646410635166625,
+   "total": 7.96146390192829,
+   "created": "2025-05-14",
+   "subs": 1,
+   "min": 306000,
+   "risk": 1,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 63.0
+    },
+    {
+     "name": "Облигации",
+     "pct": 39.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": -2.0
+    },
+    {
+     "name": "Фьючерсы",
+     "pct": -5.0
+    }
+   ],
+   "futures": true,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "10810",
+   "name": "Накопительная на 3 года",
+   "url": "https://www.comon.ru/strategies/10810/",
+   "ita": -7.396603940826936,
+   "cagr": 8.081719677409627,
+   "total": 14.704152056333285,
+   "created": "2015-06-04",
+   "subs": 27,
+   "min": 35000,
+   "risk": 2,
+   "tariffs": "1% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 63.0
+    },
+    {
+     "name": "Облигации",
+     "pct": 34.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 3.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "16415",
+   "name": "Портфель №4: «ОБЛИГАЦИИ»",
+   "url": "https://www.comon.ru/strategies/16415/",
+   "ita": -9.597568809396014,
+   "cagr": 7.553249115074823,
+   "total": 5.230384326089332,
+   "created": "2019-08-07",
+   "subs": 7,
+   "min": 50000,
+   "risk": 2,
+   "tariffs": "1% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Облигации",
+     "pct": 64.0
+    },
+    {
+     "name": "Акции РФ",
+     "pct": 36.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "112409",
+   "name": "Ежемесячный доход. рубли",
+   "url": "https://www.comon.ru/strategies/112409/",
+   "ita": -7.981174864093314,
+   "cagr": 7.451641079867022,
+   "total": 6.631296782647156,
+   "created": "2022-12-20",
+   "subs": 7,
+   "min": 100000,
+   "risk": 2,
+   "tariffs": "1% годовых от СЧА + 10% от инвестиционного дохода в рублях, списывается раз в месяц",
+   "portfolio": [
+    {
+     "name": "Облигации",
+     "pct": 99.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 1.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "115025",
+   "name": "Десять ступеней вверх",
+   "url": "https://www.comon.ru/strategies/115025/",
+   "ita": -2.9352849909726957,
+   "cagr": 3.563164795272833,
+   "total": 12.145619528698193,
+   "created": "2023-08-07",
+   "subs": 0,
+   "min": 610000,
+   "risk": 1,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Акции РФ",
+     "pct": 100.0
+    },
+    {
+     "name": "Денежные средства",
+     "pct": 0.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "122603",
+   "name": "Трейдинг по волнам",
+   "url": "https://www.comon.ru/strategies/122603/",
+   "ita": -7.127925339197745,
+   "cagr": 1.6464764092104733,
+   "total": -3.6146351788088227,
+   "created": "2025-01-21",
+   "subs": 0,
+   "min": 10000,
+   "risk": 1,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Денежные средства",
+     "pct": 100.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "111040",
+   "name": "Нерушимая Крепость",
+   "url": "https://www.comon.ru/strategies/111040/",
+   "ita": 0.0,
+   "cagr": 0.0,
+   "total": 0.0,
+   "created": "2022-09-05",
+   "subs": 0,
+   "min": 300000,
+   "risk": 1,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Денежные средства",
+     "pct": 100.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "122504",
+   "name": "Macan",
+   "url": "https://www.comon.ru/strategies/122504/",
+   "ita": 0.0,
+   "cagr": 0.0,
+   "total": 0.0,
+   "created": "2025-01-13",
+   "subs": 0,
+   "min": 100000,
+   "risk": 3,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Прочее",
+     "pct": 100.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "121139",
+   "name": "Акции России Сырьевики",
+   "url": "https://www.comon.ru/strategies/121139/",
+   "ita": 0.0,
+   "cagr": 0.0,
+   "total": 0.0,
+   "created": "2024-10-28",
+   "subs": 0,
+   "min": 30000,
+   "risk": 1,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Денежные средства",
+     "pct": 100.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "119213",
+   "name": "Взрослый инвестор RUB",
+   "url": "https://www.comon.ru/strategies/119213/",
+   "ita": 0.0,
+   "cagr": 0.0,
+   "total": 0.0,
+   "created": "2024-07-06",
+   "subs": 0,
+   "min": 100000,
+   "risk": 1,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Денежные средства",
+     "pct": 100.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  },
+  {
+   "id": "110326",
+   "name": "АМАНАТ",
+   "url": "https://www.comon.ru/strategies/110326/",
+   "ita": -3.7638607934776247,
+   "cagr": -0.8930613014838884,
+   "total": 0.0,
+   "created": "2022-08-05",
+   "subs": 0,
+   "min": 10000,
+   "risk": 1,
+   "tariffs": "6% годовых от СЧА",
+   "portfolio": [
+    {
+     "name": "Денежные средства",
+     "pct": 100.0
+    }
+   ],
+   "futures": false,
+   "capital": 600000,
+   "mdd_equiv": 60000,
+   "labels": []
+  }
+ ]
+}
